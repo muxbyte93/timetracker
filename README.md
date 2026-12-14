@@ -1,3 +1,39 @@
+# TimeTracker
+
+[![Portfolio CI](https://github.com/muxbyte93/timetracker/actions/workflows/portfolio-ci.yml/badge.svg?branch=main)](https://github.com/muxbyte93/timetracker/actions/workflows/portfolio-ci.yml)
+
+REST API for time tracking, user/task management and external API integration.
+
+**Stack:** Go · PostgreSQL · REST · Swagger
+
+[Portfolio](https://github.com/muxbyte93/muxbyte93) · [CI checks](https://github.com/muxbyte93/timetracker/actions/workflows/portfolio-ci.yml)
+
+## Architecture
+
+~~~mermaid
+flowchart LR
+    Client --> API[REST API] --> Tasks[Task logic] --> DB[(PostgreSQL)]
+    Tasks --> External[External API adapter]
+~~~
+
+## Build and verification
+
+The separate Portfolio CI workflow uses GitHub-hosted runners, read-only repository permissions and no deployment credentials.
+
+~~~sh
+go build ./...
+go test ./internal/controllers -count=1 -timeout=60s
+~~~
+
+## Scope and known limitations
+
+Controller tests use mocks. No external API or production database is contacted. The registration fixture now supplies its required end-time callback.
+
+## Original project notes
+
+<details>
+<summary>Detailed reference documentation (preserved)</summary>
+
 ### TimeTracker
 
 TimeTracker — это система для отслеживания рабочего времени сотрудников, реализованная на языке Go. Проект предоставляет REST API для управления пользователями и их трудозатратами.
@@ -145,4 +181,6 @@ psql postgres://timetracker:example@localhost:5432/timetracker?sslmode=disable -
 - **GET /api/tasks**: Получение списка задач с фильтрацией и пагинацией.
 
 #### Лицензия
-Проект распространяется под лицензией MIT. Смотрите файл [LICENSE](./LICENSE) для получения дополнительной информации. 
+Проект распространяется под лицензией MIT. Смотрите файл [LICENSE](./LICENSE) для получения дополнительной информации.
+
+</details>

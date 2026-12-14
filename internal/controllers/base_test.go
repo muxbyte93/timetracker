@@ -134,7 +134,7 @@ func TestBaseController_Register(t *testing.T) {
 	authz := new(MockAuthz)
 	log := new(MockLog)
 	ctx := context.Background()
-	controller := NewBaseController(ctx, storage, nil, log, authz)
+	controller := NewBaseController(ctx, storage, func() string { return "19:00" }, log, authz)
 
 	// Mock responses
 	storage.On("GetUser", ctx, mock.Anything, mock.Anything).Return(models.User{}, errors.New("not found"))
